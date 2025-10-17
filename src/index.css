@@ -1,0 +1,316 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Paleta de Cores - Tema Escuro Profissional */
+  --color-bg-primary: #121212;
+  --color-bg-secondary: #1E1E1E;
+  --color-surface: #2A2A2A;
+  --color-text-primary: #EAEAEA;
+  --color-text-secondary: #A0A0A0;
+  --color-accent: #007BFF;
+  --color-accent-hover: #0056b3;
+  --color-accent-glow: rgba(0, 123, 255, 0.2);
+  --color-border: rgba(255, 255, 255, 0.1);
+  --color-danger: #e53e3e;
+  --color-danger-hover: #c53030;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+  --shadow-md: 0 4px 10px rgba(0,0,0,0.5);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+::selection {
+  background-color: var(--color-accent);
+  color: white;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  line-height: 1.6;
+  font-weight: 400;
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+h1 { font-size: 2.5rem; }
+h2 { font-size: 1.75rem; color: var(--color-text-primary); }
+
+/* --- ESTRUTURA E ORGANIZAÇÃO --- */
+.page-content-container {
+  padding: 3rem 4rem;
+}
+
+.page-header {
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.page-header h1 {
+  margin-bottom: 0.5rem;
+}
+
+.page-header p {
+  color: var(--color-text-secondary);
+  max-width: 600px;
+}
+
+.section-title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-top: 3rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* Navbar com Efeito Glassmorphism */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.2rem 4rem;
+  background-color: rgba(30, 30, 30, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--color-border);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+.nav-brand {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+.nav-links {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+.nav-links a, .nav-links button {
+  text-decoration: none;
+  color: var(--color-text-secondary);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+.nav-links a:hover, .nav-links button:hover {
+  color: var(--color-text-primary);
+}
+.nav-links .nav-button {
+    background-image: linear-gradient(to right, #0061ff, #007bff);
+    color: white;
+    padding: 0.6rem 1.2rem;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 123, 255, 0.2);
+}
+.nav-links .nav-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 123, 255, 0.3);
+}
+
+/* Card de Imóvel e Lista (GRID CORRIGIDO) */
+.property-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 2rem;
+}
+.property-card-link {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+}
+.property-card {
+  background-color: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s ease;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+.property-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+  border-color: rgba(0, 123, 255, 0.5);
+}
+.card-image-container img, .image-placeholder {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+.image-placeholder {
+  background-color: var(--color-surface);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--color-text-secondary); font-size: 1.2rem;
+}
+.card-content {
+  padding: 1.5rem;
+  display: flex; flex-direction: column; flex-grow: 1;
+}
+.card-content h2 { font-size: 1.4rem; font-weight: 600; margin-bottom: 0.5rem; }
+.card-content .address { font-size: 0.95rem; color: var(--color-text-secondary); margin-bottom: 1rem; }
+.card-stats {
+    display: flex; gap: 1rem; flex-wrap: wrap; color: var(--color-text-secondary);
+    padding: 1rem 0; border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border); margin-bottom: 1rem; font-size: 0.9rem;
+}
+.card-stats span { display: flex; align-items: center; gap: 0.5rem; }
+.card-footer { margin-top: auto; display: flex; justify-content: space-between; align-items: center; }
+.card-footer .price { font-weight: 700; font-size: 1.5rem; color: var(--color-text-primary); }
+.card-footer .type {
+    font-weight: 500; color: var(--color-accent);
+    background-color: var(--color-accent-glow); padding: 0.3rem 0.8rem;
+    border-radius: 20px; font-size: 0.8rem; text-transform: uppercase;
+}
+
+/* Barra de Filtros */
+.filter-bar {
+  display: flex; gap: 1rem; background-color: transparent;
+  margin-bottom: 2.5rem;
+  flex-wrap: wrap;
+}
+.filter-bar input {
+  flex: 1; min-width: 150px; padding: 0.8rem 1rem; border-radius: 8px;
+  border: 1px solid var(--color-border); background-color: var(--color-surface);
+  color: var(--color-text-primary); font-size: 1rem;
+}
+.filter-bar button {
+  padding: 0.8rem 1.5rem; border: none; border-radius: 8px;
+  background-color: var(--color-accent); color: white;
+  font-weight: 600; cursor: pointer; transition: background-color 0.2s ease;
+}
+.filter-bar button:hover { background-color: var(--color-accent-hover); }
+.filter-bar .clear-button { background-color: var(--color-surface); color: var(--color-text-primary); }
+.filter-bar .clear-button:hover { background-color: #3f3f3f; }
+
+/* Formulários */
+.form-container {
+  background-color: var(--color-bg-secondary); padding: 3rem;
+  border-radius: 12px; border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-md); max-width: 700px; margin: 0 auto;
+}
+.form-group { margin-bottom: 1.5rem; }
+.form-group label { font-size: 0.9rem; margin-bottom: 0.5rem; display: block; font-weight: 500; }
+.form-group input, .form-group textarea, .form-group select {
+    width: 100%; padding: 0.9rem 1.2rem; border-radius: 8px;
+    border: 1px solid var(--color-border); background-color: var(--color-surface);
+    color: var(--color-text-primary); font-size: 1rem;
+    outline: none; transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px var(--color-accent-glow);
+}
+.form-button {
+    width: 100%; padding: 1rem; border-radius: 8px; border: none; font-weight: 600;
+    background-image: linear-gradient(to right, #0061ff, #007bff);
+    color: white; cursor: pointer; transition: all 0.3s ease; margin-top: 1rem; font-size: 1rem;
+    box-shadow: 0 4px 15px rgba(0, 123, 255, 0.2);
+}
+.form-button:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0, 123, 255, 0.3); }
+.form-button.secondary {
+    background-image: none; background-color: var(--color-surface);
+    color: var(--color-text-primary); border: 1px solid var(--color-border); box-shadow: none;
+}
+.form-button.secondary:hover { background-color: #3f3f3f; border-color: #5f5f5f; transform: translateY(-2px); box-shadow: none; }
+
+/* Tabela Admin */
+.admin-table-container { margin-top: 2rem; }
+.admin-table { width: 100%; border-collapse: collapse;
+  background-color: var(--color-bg-secondary); border: 1px solid var(--color-border);
+  border-radius: 8px; overflow: hidden; box-shadow: var(--shadow-sm); }
+.admin-table th, .admin-table td { padding: 1rem 1.5rem; text-align: left; border-bottom: 1px solid var(--color-border); }
+.admin-table th { background-color: var(--color-surface); font-weight: 600; text-transform: uppercase; font-size: 0.8rem; }
+.admin-table tbody tr:last-child td { border-bottom: none; }
+.admin-table tbody tr { transition: background-color 0.2s ease; }
+.admin-table tbody tr:hover { background-color: var(--color-surface); }
+.admin-table .actions { display: flex; gap: 0.5rem; justify-content: flex-end; }
+.admin-table .action-button { padding: 0.5rem 1rem; border-radius: 6px; font-size: 0.85rem;
+  font-weight: 500; cursor: pointer; transition: all 0.2s ease; border: none; }
+.admin-table .action-button.edit { background-color: var(--color-accent); color: white; }
+.admin-table .action-button.edit:hover { background-color: var(--color-accent-hover); transform: scale(1.05); }
+.admin-table .action-button.delete { background-color: var(--color-danger); color: white; }
+.admin-table .action-button.delete:hover { background-color: var(--color-danger-hover); transform: scale(1.05); }
+
+/* Paginação */
+.pagination { display: flex; justify-content: center; gap: 0.5rem; margin-top: 3rem; }
+.page-item {
+  border: 1px solid var(--color-border); background-color: var(--color-surface);
+  color: var(--color-text-primary); padding: 0.6rem 1rem; border-radius: 8px;
+  cursor: pointer; font-weight: 500; transition: all 0.2s ease;
+}
+.page-item:hover { background-color: #3f3f3f; border-color: var(--color-accent); }
+.page-item.active { background-color: var(--color-accent); color: white; border-color: var(--color-accent); }
+
+/* Página de Detalhes do Imóvel */
+.property-details-page { max-width: 1100px; margin: 0 auto; }
+.back-link {
+  display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none;
+  color: var(--color-text-secondary); margin-bottom: 2rem; font-weight: 500;
+}
+.back-link:hover { color: var(--color-accent); }
+.details-gallery img { width: 100%; max-height: 500px; object-fit: cover; border-radius: 12px; box-shadow: var(--shadow-md); }
+.details-content-layout { display: grid; grid-template-columns: 2fr 1fr; gap: 3rem; margin-top: 3rem; }
+.main-content .description-text { line-height: 1.8; color: var(--color-text-secondary); }
+.sidebar-content .summary-card {
+  background-color: var(--color-bg-secondary); padding: 2rem; border-radius: 12px;
+  border: 1px solid var(--color-border); position: sticky; top: 120px;
+}
+.summary-card .price { font-size: 2.2rem; font-weight: 700; display: block; }
+.summary-card .type {
+  font-weight: 500; color: var(--color-accent); background-color: var(--color-accent-glow);
+  padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.9rem;
+  text-transform: uppercase; display: inline-block; margin-top: 0.5rem;
+}
+.summary-card .card-stats {
+  flex-direction: column; align-items: flex-start; gap: 1rem; padding: 1.5rem 0;
+  margin: 1.5rem 0; border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border);
+}
+.contact-button {
+  width: 100%; padding: 1rem; border-radius: 8px; border: none; font-weight: 600;
+  background-image: linear-gradient(to right, #0061ff, #007bff); color: white; cursor: pointer;
+  transition: all 0.3s ease; font-size: 1rem; box-shadow: 0 4px 15px rgba(0, 123, 255, 0.2);
+}
+.contact-button:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0, 123, 255, 0.3); }
+
+/* Responsividade */
+@media (max-width: 992px) {
+  .details-content-layout { grid-template-columns: 1fr; }
+  .sidebar-content .summary-card { position: static; }
+}
+@media (max-width: 768px) {
+  .navbar, .page-content-container { padding-left: 1.5rem; padding-right: 1.5rem; }
+  .filter-bar { flex-direction: column; gap: 0.8rem; }
+  .filter-bar input, .filter-bar button { width: 100%; min-width: unset; }
+  .property-list { grid-template-columns: 1fr; }
+  .admin-table thead { display: none; }
+  .admin-table, .admin-table tbody, .admin-table tr, .admin-table td { display: block; width: 100%; }
+  .admin-table tr { margin-bottom: 1rem; border: 1px solid var(--color-border); border-radius: 8px; }
+  .admin-table td { text-align: right; padding-left: 50%; position: relative; border-bottom: 1px solid var(--color-border); }
+  .admin-table td:last-child { border-bottom: none; }
+  .admin-table td:before {
+    content: attr(data-label); position: absolute; left: 1.5rem;
+    font-weight: 600; text-align: left; color: var(--color-text-primary);
+  }
+  .admin-table .actions { justify-content: flex-end; }
+}
